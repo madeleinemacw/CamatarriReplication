@@ -1,6 +1,77 @@
-# Camatarri Replication
+# Forecasting Popular-Vote Share with ANES: A Postdictive Prediction Practice
+A replication, critique, and extension of "Predicting Popular-vote Shares in US Presidential Elections: A Model-based Strategy Relying on Anes Data" by Stefano Camatarri (2025)
 
-A replication, critique, and extension of "Predicting Popular-vote Shares in US Presidential Elections: A Model-based Strategy Relying on Anes Data" by Stefano Camatarri (2025). “Forecasting Popular-Vote Share with ANES: A Postdictive Prediction Practice” by Madeleine MacWilliamson, final project submission to CSS 211 Statistical Methods for Master's in Computational Social Science. 
+Madeleine MacWilliamson · CSS 211 Statistical Methods at UC San Diego · Master's in Computational Social Science
+---
+
+## Overview
+
+
+## Method
+### Camatarri's Best Model Form: Bayesian logistic regression with MCMC
+
+| Component | Form | Role |
+|---|---|---|
+| **Prior** | p(β), e.g. β ~ N(0, σ²) | Beliefs about the coefficients |
+| **Likelihood** | p(y \| X, β) | Bernoulli-logit: P(Republican) = logit⁻¹(Xβ) |
+| **Posterior** | p(β \| y, X) | Full distribution over coefficients; no closed form for a logit |
+
+Because the posterior has no closed form, MCMC draws samples from it instead of solving it directly:
+
+1. **Propose:** draw a candidate β\* near the chain's current state.
+2. **Accept:** accept with probability min(1, posterior ratio); otherwise stay put. The normalizing constant cancels.
+3. **Repeat:** run thousands of steps, drop burn-in, and check convergence (R-hat, trace plots).
+4. **Summarize:** the draws approximate the posterior, giving means, 95% credible intervals, and predictive draws.
+
+With a normal prior, this behaves much like a ridge-penalized (L2) logit.
+
+### Original results: Camatarri (2025), Table 1
+
+Republican presidential candidate support, estimates vs. actual results (%). Parentheses show 95% confidence intervals.
+
+| Year | Republican Candidate | Simple Aggregation (unweighted) | Simple Aggregation (weighted) | Logit Model (0.5 Threshold) | Logit Model (Average Predicted Probability) | Bayesian Logit (0.5 Threshold) | Bayesian Logit (Average Predicted Probability) | Actual Popular Support |
+|---|---|---|---|---|---|---|---|---|
+| 2012 | Romney | 38.1<br>(36.7–39.5) | 43.7<br>(41.7–45.7) | 47.5<br>(44.6–50.5) | 49.1<br>(46.1–52.09) | 47.9<br>(45.3–50.6) | 49.1<br>(46.5–51.7) | 47.2 |
+| 2016 | Trump | 41.3<br>(39.7–43) | 40.7<br>(38.7–42.6) | 44.4<br>(42.0–46.7) | 46.28<br>(43.9–48.6) | 44.4<br>(42.2–46.6) | 46.5<br>(44.3–48.7) | 46.1 |
+| 2020 | Trump | 42.8<br>(41.6–43.9) | 43.7<br>(42.2–45.3) | 43.5<br>(41.8–45.3) | 45.6<br>(43.8–47.3) | 43.2<br>(41.5–44.8) | 45.4<br>(43.7–47) | 46.9 |
+
+## Replication
+
+- **Data:** ANES pre-election waves for 2012, 2016, and 2020, each subset individually
+- **Predictors:** economic disapproval, personal finances, trust in government, ideology, demographics, and state effects
+
+### Replication results: Table 1
+
+Replicated Republican presidential candidate support, estimates vs. actual results (%). Parentheses show 95% confidence intervals.
+
+| Estimation Strategy | 2012 (Romney) | 2016 (Trump) | 2020 (Trump) |
+|---|---|---|---|
+| Simple Aggregation (unweighted) | 38.1 (36.7–39.5) | 41.3 (39.7–43.0) | 42.8 (41.6–43.9) |
+| Simple Aggregation (weighted) | 43.7 (41.7–45.7) | 40.7 (38.7–42.6) | 43.7 (42.2–45.3) |
+| Logit Model (0.5 Threshold) | 47.5 (44.6–50.5) | 44.4 (42.0–46.7) | 43.5 (41.8–45.3) |
+| Logit Model (Avg. Predicted Prob.) | 49.1% (46.1–52.09) | 46.28% (43.9–48.6) | 45.6% (43.8–47.3) |
+| Bayesian Logit (0.5 Threshold) | 47.9% (45.3–50.6) | 44.4% (42.2–46.6) | 43.2% (41.5–44.8) |
+| Bayesian Logit (Avg. Predicted Prob.) | 49.1% (46.5–51.7) | 46.5% (44.3–48.7) | 45.4% (43.7–47.0) |
+| **Actual Popular Support** | **47.2%** | **46.1%** | **46.9%** |
+
+The replicated predictions land within about two points of the actual Republican vote share every time. That is impressive, and also suspicious.
+
+## Three issues in original
+
+1. **In-sample selection.** The model is tuned against the same actual vote share it is later judged on. There is no train/validate/test split.
+2. **Not truly hierarchical.** The paper describes a two-step model, but the Stata code is a single flat logit regression.
+3. **The prior adds little.** A normal prior makes the Bayesian model behave much like an L2-penalized logit, so the MCMC does not seem to add any effect.
+
+## Extension: my proposed fix
+
+
+
+## Why it fails
+
+
+## Takeaways
+
+
 
 # Citations
 
