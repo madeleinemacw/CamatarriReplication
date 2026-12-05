@@ -63,8 +63,30 @@ The replicated predictions land within about two points of the actual Republican
 3. **The prior adds little.** A normal prior makes the Bayesian model behave much like an L2-penalized logit, so the MCMC does not seem to add any effect.
 
 ## Extension: my proposed fix
+**Two-step model**
 
+- **Step 1 (Support):** economic approval, personal finances, trust in government, ideology
+- **Step 2 (Vote):** predicted support from Step 1, feeling thermometer toward the Republican candidate, demographics
 
+**Leave-one-cycle-out validation**
+
+| Train | Test |
+|---|---|
+| 2012 + 2016 | 2020 |
+| 2012 + 2016 + 2020 | 2024 (newly released ANES data) |
+
+The test election is never seen during training.
+
+## Results
+
+Both predictions miss, and neither 95% interval contains the actual result.
+
+| Test year | Predicted R share | Actual R share | Error |
+|---|---|---|---|
+| 2020 | 59.1% | 46.9% | **+12.2 pts** (overshoot) |
+| 2024 | 39.9% | 49.8% | **−9.9 pts** (undershoot) |
+
+Adding a third training year did not help; the error simply flipped direction. Same model family, inversed results.
 
 ## Why it fails
 
