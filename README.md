@@ -63,19 +63,20 @@ Replicated Republican presidential candidate support, estimates vs. actual resul
 
 The replicated predictions land within about two points of the actual Republican vote share every time. That is impressive, and also suspicious.
 
-## Three issues in original
+## Three Issues
 
 1. **In-sample selection.** The model is tuned against the same actual vote share it is later judged on. There is no train/validate/test split.
 2. **Not truly hierarchical.** The paper describes a two-step model, but the Stata code is a single flat logit regression.
 3. **The prior adds little.** A normal prior makes the Bayesian model behave much like an L2-penalized logit, so the MCMC does not seem to add any effect.
 
-## Extension: my proposed fix
-**Two-step model**
+## My Solution
+
+**1) Two-step model**
 
 - **Step 1 (Support):** economic approval, personal finances, trust in government, ideology
 - **Step 2 (Vote):** predicted support from Step 1, feeling thermometer toward the Republican candidate, demographics
 
-**Leave-one-cycle-out validation**
+**2) Leave-one-cycle-out validation**
 
 | Train | Test |
 |---|---|
@@ -84,7 +85,7 @@ The replicated predictions land within about two points of the actual Republican
 
 The test election is never seen during training.
 
-## Results
+## Extension Results
 
 Both predictions miss, and neither 95% interval contains the actual result.
 
@@ -95,7 +96,7 @@ Both predictions miss, and neither 95% interval contains the actual result.
 
 Adding a third training year did not help; the error simply flipped direction. Same model family, inversed results.
 
-## Thoughts on Why it Fails
+## Thoughts on Shortcomings
 
 These are my working explanations for the out-of-sample miss, albeit not formally tested causes.
 
