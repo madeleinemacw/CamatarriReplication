@@ -3,9 +3,15 @@ A replication, critique, and extension of "Predicting Popular-vote Shares in US 
 
 Madeleine MacWilliamson · CSS 211 Statistical Methods
 ---
-
 ## Overview
 
+Camatarri (2025) claims that his Bayesian model built on ANES pre-election survey data can best predict the Republican share of the national popular vote within about two points. This project does three things:
+
+1. **Replicates** the paper's Table 1 for 2012, 2016, and 2020 across six estimation strategies, from simple aggregation to Bayesian logit.
+2. **Critiques** the design. Notably, the logit model does not appear hierarchical as described in the paper. Moreover, the models are evaluated on the same data it was tuned on.
+3. **Extends** the logit model with a two-step structure and leave-one-cycle-out validation, so each test election is never seen during training.
+
+**TL;DR:** While the replication reproduces the paper's accuracy, my extension to the model results in both over and under estimating by 10–12 points.
 
 ## Method
 ### Camatarri's Best Model Form: Bayesian logistic regression with MCMC
@@ -88,12 +94,22 @@ Both predictions miss, and neither 95% interval contains the actual result.
 
 Adding a third training year did not help; the error simply flipped direction. Same model family, inversed results.
 
-## Why it fails
+## Thoughts on Why it Fails
 
+These are my working explanations for the out-of-sample miss, albeit not formally tested causes.
 
-## Takeaways
+- **The predictors' meaning changes with the incumbent.** Economic disapproval pushes voters toward the Republican candidate when a Democrat holds the White House and away from them when a Republican does. A model trained on 2012 and 2016 learns the first relationship and then applies it to 2020, with Trump as the incumbent. That fits the +12.2 point overshoot. The 2024 test faces the reverse mismatch, and training on 2020 did not fix it.
+- **The candidate-specific term does not transfer.** The Republican feeling thermometer measures attitudes toward Romney, then Trump. Its coefficient is learned on one set of candidates and applied to another.
+- **State effects do not carry across cycles.** A state's partisan lean in one year is a weak guide to the next, so these terms add noise out of sample.
+- **Only two test elections.** Two held-out cycles are too few to say whether the errors are systematic or just bad luck. Within-cycle accuracy was never evidence of forecasting ability.
+- **The 0.5 threshold and ANES sample limits.** Survey nonresponse and a single fixed cutoff for predicting each respondent's vote can both skew the aggregated share.
 
-
+## Final Takeaways
+1. **Unnecessary added complexity.** The Bayesian logit with a normal prior behaves like a ridge-penalized logit, so the MCMC adds computation but no predictive gain.
+2. **In-sample accuracy =/= forecasting accuracy.** The original paper's two-point errors disappear when the model has to predict an election it has not seen.
+3. **Validate the way you would forecast.** Leave-one-cycle-out validation is the minimum fair test for election models, and the paper does not use it.
+4. **More data does not guarantee a better model.** Adding 2020 to the training set flipped the error from +12.2 to −9.9 points. The model's problem is structural, not a shortage of data.
+5. **Invest in variable selection, not model.** Rather than focusing on fancy model forms, political forecasters ought to consider more robust variables that better capture voter intention.
 
 # Citations
 
