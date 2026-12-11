@@ -1,8 +1,6 @@
 # Forecasting Popular-Vote Share with ANES: A Postdictive Prediction Practice
-
-A replication, critique, and extension of Camatarri (2025), *"Predicting Popular-vote Shares in US Presidential Elections: A Model-based Strategy Relying on ANES Data."*
-
 *Madeleine MacWilliamson · Master's in Computational Social Science · CSS 211 Statistical Methods*
+A replication, critique, and extension of Camatarri (2025), *"Predicting Popular-vote Shares in US Presidential Elections: A Model-based Strategy Relying on ANES Data."*
 
 ---
 ## Overview
