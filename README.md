@@ -2,7 +2,7 @@
 
 *Madeleine MacWilliamson · Master's in Computational Social Science · CSS 211 Statistical Methods*
 
-A replication, critique, and extension of Camatarri (2025), *"Predicting Popular-vote Shares in US Presidential Elections: A Model-based Strategy Relying on ANES Data."*
+A replication, critique, and extension of Camatarri (2025), [*"Predicting Popular-vote Shares in US Presidential Elections: A Model-based Strategy Relying on ANES Data."*]([url](https://www.cambridge.org/core/journals/ps-political-science-and-politics/article/predicting-popularvote-shares-in-us-presidential-elections-a-modelbased-strategy-relying-on-anes-data/CC6B59BAC456CAC43C96F27FBAAF2290#supplementary-materials))
 
 ## Overview
 
