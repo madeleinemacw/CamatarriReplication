@@ -1,5 +1,6 @@
 # Forecasting Popular-Vote Share with ANES: A Postdictive Prediction Practice
 A replication, critique, and extension of "Predicting Popular-vote Shares in US Presidential Elections: A Model-based Strategy Relying on Anes Data" by Stefano Camatarri (2025)
+
 Madeleine MacWilliamson · CSS 211 Statistical Methods
 ---
 ## Overview
